@@ -59,6 +59,17 @@ h2{font-weight:300;font-size:1.9rem;line-height:1.25;letter-spacing:.02em;text-a
 .hero .tag{letter-spacing:.22em;text-transform:uppercase;font-size:.8rem;color:#e8c9a4;text-shadow:0 1px 8px #000}
 .hero .cta{display:flex;flex-direction:column;gap:12px;max-width:340px;margin:0 auto;width:100%}
 .hero .cta .btn{display:block}
+.hero .pitch{text-wrap:balance;max-width:30ch;margin:14px auto 0;text-align:center;font-size:1.25rem;line-height:1.4;font-weight:300;color:#fff;text-shadow:0 2px 14px #000}
+@media(min-width:900px){
+ .hdr .in{max-width:1104px}
+ .hero{--side:max(24px,calc((100vw - 1104px)/2));padding-left:var(--side);padding-right:var(--side)}
+ .hero .logo{margin:0 0 14px;width:380px}
+ .hero .tag,.hero .meta,.hero .addr,.hero .pitch{text-align:left}
+ .hero .pitch{margin:18px 0 0;max-width:24ch;text-wrap:balance;font-size:2.1rem;line-height:1.25}
+ .hero .meta{margin-top:18px}
+ .hero .cta{flex-direction:row;max-width:none;margin:0;width:auto}
+ .hero .cta .btn{min-width:230px}
+}
 .hero .addr{margin-top:20px;font-size:.88rem;color:#dcc7ad}
 
 /* services */
@@ -243,12 +254,13 @@ footer .logo2{height:54px;mix-blend-mode:lighten;margin-bottom:12px}
   <div>
     <img class="logo" src="logo-jaipur-restaurant-indien.png" alt="Logo Jaipur, restaurant indien et snack bar à Brazzaville">
     <h1 class="tag" style="font-weight:300">Jaipur — Restaurant indien &amp; européen à Brazzaville</h1>
+    <p class="pitch">L’Inde dans l’assiette, au cœur de Brazzaville.</p>
     <p class="meta" id="heroMeta"></p>
   </div>
   <div>
     <div class="cta">
       <a class="btn solid" href="menu.html">Voir le menu</a>
-      <a class="btn" id="heroMap" href="https://www.google.com/maps/search/?api=1&query=Jaipur%20Restaurant%20Brazzaville&query_place_id=ChIJPeZRsIEzahoReSTSCtbLbZU" target="_blank" rel="noopener">Itinéraire</a>
+      <a class="btn" id="heroMap" href="https://www.google.com/maps/search/?api=1&query=Jaipur%20Restaurant%20Brazzaville&query_place_id=ChIJPeZRsIEzahoReSTSCtbLbZU" target="_blank" rel="noopener">Nous trouver</a>
     </div>
     <p class="addr">Avenue Denis Sassou N’Guesso<br>En face de Congo Télécom, Brazzaville</p>
   </div>
