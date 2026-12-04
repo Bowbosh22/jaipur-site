@@ -259,16 +259,19 @@ footer .logo2{height:54px;mix-blend-mode:lighten;margin-bottom:12px}
 }
 </script>
 <style>
-.cross{padding:72px 22px}
-.crossin{max-width:900px;margin:0 auto;display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:44px;align-items:center;color:#fff}
+.cross{padding:0;background:#120a05;border-top:1px solid rgba(217,115,26,.5);border-bottom:1px solid rgba(217,115,26,.5);overflow:hidden}
+.crossin{max-width:none;margin:0;display:grid;grid-template-columns:minmax(300px,42%) 1fr;gap:0;align-items:stretch;color:#fff}
+.xtxt{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:80px max(22px,7vw) 80px clamp(36px,7vw,110px)}
+.xtxt::after{content:"CENTRALE";position:absolute;right:-1vw;bottom:-.2em;font-weight:500;font-size:clamp(4.5rem,15vw,13rem);line-height:1;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px rgba(255,184,119,.14);pointer-events:none;white-space:nowrap}
+.xtxt>*{position:relative;z-index:1}
 .xk2{letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;color:var(--orange)}
-.xtxt{text-align:left}.xtxt h2{text-align:left;font-weight:500;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.2;margin:10px 0 14px}
+.xtxt h2{text-align:left;font-weight:500;font-size:clamp(1.5rem,3vw,2.5rem);line-height:1.2;margin:12px 0 18px;max-width:14em}
 .xtxt h2 em{font-style:normal;color:#ffb877}
 .xtxt p:not(.xk2){color:#e9dcc9;max-width:430px}
 .xbtn{display:inline-block;margin-top:22px;padding:14px 24px;border:1px solid #fff;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;color:#fff;transition:.2s}
 .xbtn:hover{background:var(--orange);border-color:var(--orange)}
-@media(max-width:760px){.crossin{grid-template-columns:1fr;gap:26px}}
-.xcard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;width:100%;aspect-ratio:1/1;padding:26px;background-size:cover;background-position:center;border:1px solid rgba(255,239,220,.5);overflow:hidden;color:#fff}
+@media(max-width:760px){.crossin{grid-template-columns:1fr}.xcard{max-width:none}.xtxt{padding:44px 22px 64px}}
+.xcard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;width:100%;aspect-ratio:1/1;padding:26px;background-size:cover;background-position:center;border:0;overflow:hidden;color:#fff}
 .xcard::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1) 20%,rgba(0,0,0,.85));transition:.3s}
 .xcard:hover::before{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.9))}
 .xcard>*{position:relative}
@@ -423,6 +426,23 @@ footer .logo2{height:54px;mix-blend-mode:lighten;margin-bottom:12px}
 <div class="sep"></div>
 
 <!-- INFOS PRATIQUES -->
+<section class="cross">
+  <div class="crossin">
+    <a class="xcard" href="https://bowbosh22.github.io/jaipur-central/" style="background-image:url('jaipur-centrale-bar-bbq-brazzaville.jpg')" aria-label="Découvrir Jaipur Centrale, bar BBQ à Brazzaville">
+      <span class="xk">Du même groupe</span>
+      <b>Jaipur Centrale</b>
+      <span class="xs">Bar BBQ · Grillades &amp; cocktails</span>
+    </a>
+    <div class="xtxt">
+      <p class="xk2">À découvrir aussi</p>
+      <h2>Grillades au feu et cocktails, <em>sous la verrière</em></h2>
+      <p>Notre second restaurant, Jaipur Centrale, vous reçoit au Rond-point City Center : brochettes BBQ, pizzas, shawarma, un bar complet et des soirées entre amis.</p>
+      <a class="xbtn" href="https://bowbosh22.github.io/jaipur-central/">Découvrir Jaipur Centrale</a>
+    </div>
+  </div>
+</section>
+<div class="sep"></div>
+
 <section id="infos">
   <div class="wrap wide">
     <h2>Nous trouver</h2>
@@ -449,21 +469,7 @@ footer .logo2{height:54px;mix-blend-mode:lighten;margin-bottom:12px}
   </div>
 </section>
 
-<section class="cross">
-  <div class="crossin">
-    <a class="xcard" href="https://bowbosh22.github.io/jaipur-central/" style="background-image:url('jaipur-centrale-bar-bbq-brazzaville.jpg')" aria-label="Découvrir Jaipur Centrale, bar BBQ à Brazzaville">
-      <span class="xk">Du même groupe</span>
-      <b>Jaipur Centrale</b>
-      <span class="xs">Bar BBQ · Grillades &amp; cocktails</span>
-    </a>
-    <div class="xtxt">
-      <p class="xk2">À découvrir aussi</p>
-      <h2>Grillades au feu et cocktails, <em>sous la verrière</em></h2>
-      <p>Notre second restaurant, Jaipur Centrale, vous reçoit au Rond-point City Center : brochettes BBQ, pizzas, shawarma, un bar complet et des soirées entre amis.</p>
-      <a class="xbtn" href="https://bowbosh22.github.io/jaipur-central/">Découvrir Jaipur Centrale</a>
-    </div>
-  </div>
-</section>
+
 
 <footer>
   <div class="wrap">
