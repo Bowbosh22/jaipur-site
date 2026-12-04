@@ -401,7 +401,7 @@ europeen: { title: "Plats européens", cats: [
   ["Pizza Végétarienne",6000,"Mélange de légumes frais, fromage et sauce",1],
   ["Pizza BBQ Poulet",6000,"Poulet succulent à base de sauce barbecue, oignon, poivron, fromage"],
   ["Pizza Mexicaine",5500,"Crème fraîche, poulet, maïs, poivron, oignon, tomate"],
-  ["Pizza Margherita",5000,"Sauce tomate, fromage, basilic",1]
+  ["Pizza Margherita",5000,"Sauce tomate, fromage, basilic",1,"pizza-margherita.jpg"]
  ]},
  { id:"pates", name:"Pâtes", note:"Au choix : penne, spaghetti ou fusilli", items:[
   ["Bolognaise",7000,"Pâtes avec boulettes de viande et sauce bolognaise"],
@@ -439,7 +439,7 @@ europeen: { title: "Plats européens", cats: [
  { id:"mains", name:"Plats principaux", items:[
   ["Mix non-veg sizzler",14000,"Poulet, agneau, poisson et crevettes sauce sizzler, servis avec riz et légumes sautés"],
   ["Grill lobster",12500,"Langouste grillée sauce chili coriandre, servie avec riz aux légumes"],
-  ["Sizzler",12000,"Au choix : crevette, poisson, agneau ou poulet, sauce sizzler, riz et légumes sautés"],
+  ["Sizzler",12000,"Au choix : crevette, poisson, agneau ou poulet, sauce sizzler, riz et légumes sautés",0,"sizzler.jpg"],
   ["Agneau rôti",9500,"Agneau rôti à la sauce au vin rouge, servi avec riz"],
   ["Agneau bourguignon",9500,"Morceaux d’agneau sauce bourguignon"],
   ["Boulettes de viande",8500,"Boulettes de viande sauce bolognaise, servies avec purée de pommes de terre"],
@@ -650,6 +650,8 @@ function open(key, push=true){
   $("#vegBtn").classList.toggle("hidden", key === "boissons" || !MENU[key].cats.length);
   $("#warn").classList.toggle("hidden", key !== "boissons");
   $("#menuTitle").innerHTML = FLAME + MENU[key].title;
+  const HB={indien:"menu-bandeau-indien.jpg",europeen:"menu-bandeau-europeen.jpg",boissons:"menu-bandeau-boissons.jpg"};
+  if (HB[key]) document.querySelector(".hero").style.backgroundImage = 'url("' + HB[key] + '")';
   $("#sw").textContent = SHORT[NEXT[key]];
   $("#home").classList.add("hidden");
   $("#bg").classList.add("hidden");

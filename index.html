@@ -116,6 +116,27 @@ section.split{padding:0}
 }
 
 section{padding:70px 0}
+
+/* galerie */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:30px}
+.gal figure{position:relative;overflow:hidden;cursor:zoom-in;aspect-ratio:1/1;background:#000}
+.gal figure.wd{grid-column:span 2;aspect-ratio:16/9}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 9px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent)}
+@media(min-width:900px){.gal{grid-template-columns:repeat(5,1fr);gap:10px}.gal figure.wd{grid-column:span 2;aspect-ratio:auto}.gal figure.wd img{position:absolute;inset:0}}
+
+/* bandeau photo */
+.pband{position:relative;min-height:340px;display:flex;align-items:center;justify-content:center;text-align:center;background:#000 url("bandeau-soir-jaipur-brazzaville.jpg") center/cover no-repeat;padding:60px 24px}
+.pband::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.58)}
+.pband div{position:relative;max-width:620px}
+.pband h2{text-shadow:0 2px 16px #000}.pband .lead{color:#f3e2cb;text-shadow:0 2px 12px #000}
+@media(min-width:900px){.pband{min-height:420px;background-attachment:fixed}}
+/* photos dans les cartes & la carte */
+.svc article .sp{display:block;width:calc(100% + 44px);max-width:none;aspect-ratio:16/9;object-fit:cover;margin:-28px -22px 22px}
+@media(min-width:900px){.svc article .sp{width:calc(100% + 68px);margin:-44px -34px 26px}}
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+.duo2 img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
 .sep{height:1px;max-width:120px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--orange),transparent)}
 
 /* incontournables */
@@ -237,25 +258,6 @@ footer .logo2{height:54px;mix-blend-mode:lighten;margin-bottom:12px}
  ]
 }
 </script>
-<style>
-.cross{padding:72px 22px}
-.crossin{max-width:900px;margin:0 auto;display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:44px;align-items:center;color:#fff}
-.xk2{letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;color:var(--orange)}
-.xtxt{text-align:left}.xtxt h2{text-align:left;font-weight:500;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.2;margin:10px 0 14px}
-.xtxt h2 em{font-style:normal;color:#ffb877}
-.xtxt p:not(.xk2){color:#e9dcc9;max-width:430px}
-.xbtn{display:inline-block;margin-top:22px;padding:14px 24px;border:1px solid #fff;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;color:#fff;transition:.2s}
-.xbtn:hover{background:var(--orange);border-color:var(--orange)}
-@media(max-width:760px){.crossin{grid-template-columns:1fr;gap:26px}}
-.xcard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;width:100%;aspect-ratio:1/1;padding:26px;background-size:cover;background-position:center;border:1px solid rgba(255,239,220,.5);overflow:hidden;color:#fff}
-.xcard::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1) 20%,rgba(0,0,0,.85));transition:.3s}
-.xcard:hover::before{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.9))}
-.xcard>*{position:relative}
-.xcard .xk{letter-spacing:.3em;text-transform:uppercase;font-size:.7rem;color:#ffd2a8;text-shadow:0 1px 6px rgba(0,0,0,.8)}
-.xcard b{font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:1.8rem;line-height:1.1;margin:6px 0 2px}
-.xcard .xs{color:#e9dcc9;font-size:.95rem}
-.xcard .xb{margin-top:16px;align-self:flex-start;letter-spacing:.18em;text-transform:uppercase;font-size:.74rem;color:#fff;border-bottom:1px solid var(--orange);padding-bottom:3px}
-</style>
 </head>
 <body>
 
@@ -330,6 +332,7 @@ footer .logo2{height:54px;mix-blend-mode:lighten;margin-bottom:12px}
       <a class="tile" href="menu.html#europeen"><h3>Plats européens</h3><p>Entrées, pizzas, pâtes, burgers, wraps, plats…</p></a>
       <a class="tile" href="menu.html#boissons"><h3>Les boissons</h3><p>Cocktails, bières, whiskies, vins, champagnes…</p></a>
     </div>
+    <div class="duo2"><img src="plat-agneau-sauce-jaipur-brazzaville.jpg" alt="Agneau sauce sizzler avec riz au restaurant Jaipur à Brazzaville" loading="lazy"><img src="plat-epinards-jaipur-brazzaville.jpg" alt="Plat de légumes et épinards au restaurant Jaipur à Brazzaville" loading="lazy"></div>
       </div>
     <div class="picks">
       <div class="pick"><div><b>Sizzler</b><span>Crevette, poisson, agneau ou poulet, sauce sizzler, riz et légumes sautés</span></div><em>12 000<small>FCFA</small></em></div>
@@ -344,6 +347,22 @@ footer .logo2{height:54px;mix-blend-mode:lighten;margin-bottom:12px}
 </section>
 <div class="sep"></div>
 
+<!-- GALERIE -->
+<section id="galerie">
+  <div class="wrap wide">
+    <span class="eyebrow" style="text-align:center">Ambiance &amp; plats</span>
+    <h2>Un moment chez Jaipur</h2>
+    <p class="lead">La salle, le bar et quelques plats de la maison.</p>
+    <div class="gal"><figure class="wd"><img src="galerie-salle-jaipur-brazzaville.jpg" alt="Salle lumineuse du restaurant Jaipur à Brazzaville" loading="lazy"><figcaption>La salle</figcaption></figure><figure class=""><img src="galerie-biryani-jaipur-brazzaville.jpg" alt="Biryani indien au restaurant Jaipur à Brazzaville" loading="lazy"><figcaption>Biryani</figcaption></figure><figure class=""><img src="galerie-agneau-sizzler-jaipur-brazzaville.jpg" alt="Agneau sizzler avec riz et frites au restaurant Jaipur" loading="lazy"><figcaption>Agneau sizzler</figcaption></figure><figure class=""><img src="galerie-table-plats-jaipur-brazzaville.jpg" alt="Table de plats indiens et poisson grillé chez Jaipur" loading="lazy"><figcaption>À table</figcaption></figure><figure class=""><img src="galerie-cocktails-jaipur-brazzaville.jpg" alt="Cocktails servis au bar du restaurant Jaipur à Brazzaville" loading="lazy"><figcaption>Cocktails</figcaption></figure><figure class=""><img src="galerie-pizza-jaipur-brazzaville.jpg" alt="Pizza au four du restaurant Jaipur à Brazzaville" loading="lazy"><figcaption>Pizza</figcaption></figure><figure class=""><img src="galerie-lustre-jaipur-brazzaville.jpg" alt="Bar et cave à vins du restaurant Jaipur à Brazzaville" loading="lazy"><figcaption>Le bar</figcaption></figure><figure class="wd"><img src="galerie-menu-du-jour-jaipur-brazzaville.jpg" alt="Table dressée avec le menu du jour chez Jaipur" loading="lazy"><figcaption>Menu du jour</figcaption></figure></div>
+  </div>
+</section>
+<div class="sep"></div>
+
+<section class="pband" aria-label="Ambiance du soir">
+  <div><span class="eyebrow">Le soir</span><h2>Quand la salle s’illumine</h2><p class="lead">Un bar, une cave à vins et des cocktails pour prolonger le repas.</p></div>
+</section>
+<div class="sep"></div>
+
 <!-- ÉVÉNEMENTS & LIVRAISON -->
 <section id="services">
   <div class="wrap wide">
@@ -351,11 +370,13 @@ footer .logo2{height:54px;mix-blend-mode:lighten;margin-bottom:12px}
     <p class="lead">Jaipur vous accompagne aussi en dehors de la salle.</p>
     <div class="svc">
       <article>
+        <img class="sp" src="evenements-table-jaipur-brazzaville.jpg" alt="Table dressée pour un événement au restaurant Jaipur" loading="lazy">
         <h3>Événements &amp; privatisation</h3>
         <p>Anniversaires, repas d’entreprise, retrouvailles entre amis : privatisez Jaipur ou réservez une grande table, et composez votre menu avec notre équipe.</p>
         <a class="btn solid contactBtn" data-msg="Bonjour, je souhaite des informations pour un événement / une privatisation chez Jaipur." href="https://wa.me/242044821111?text=Bonjour%2C%20je%20souhaite%20des%20informations%20pour%20un%20%C3%A9v%C3%A9nement%20%2F%20une%20privatisation%20chez%20Jaipur." target="_blank" rel="noopener">Nous contacter</a>
       </article>
       <article>
+        <img class="sp" src="livraison-biryani-jaipur-brazzaville.jpg" alt="Biryani à emporter ou en livraison, Jaipur Brazzaville" loading="lazy">
         <h3>Livraison</h3>
         <p>Retrouvez nos plats indiens et européens, et nos snacks, chez vous ou au bureau. Contactez-nous pour passer commande et connaître les zones desservies.</p>
         <a class="btn solid contactBtn" data-msg="Bonjour, je souhaite commander en livraison chez Jaipur." href="https://wa.me/242044821111?text=Bonjour%2C%20je%20souhaite%20commander%20en%20livraison%20chez%20Jaipur." target="_blank" rel="noopener">Commander en livraison</a>
@@ -405,22 +426,6 @@ footer .logo2{height:54px;mix-blend-mode:lighten;margin-bottom:12px}
       <a class="btn solid" id="dirBtn" href="https://www.google.com/maps/search/?api=1&query=Jaipur%20Restaurant%20Brazzaville&query_place_id=ChIJPeZRsIEzahoReSTSCtbLbZU" target="_blank" rel="noopener">Itinéraire</a>
       <a class="btn" href="menu.html">Voir le menu</a>
       <a class="btn" id="reviewBtn" href="https://search.google.com/local/writereview?placeid=ChIJPeZRsIEzahoReSTSCtbLbZU" target="_blank" rel="noopener">★ Laisser un avis</a>
-    </div>
-  </div>
-</section>
-
-<section class="cross">
-  <div class="crossin">
-    <a class="xcard" href="https://bowbosh22.github.io/jaipur-central/" style="background-image:url('jaipur-centrale-bar-bbq-brazzaville.jpg')" aria-label="Découvrir Jaipur Centrale, bar BBQ à Brazzaville">
-      <span class="xk">Du même groupe</span>
-      <b>Jaipur Centrale</b>
-      <span class="xs">Bar BBQ · Grillades &amp; cocktails</span>
-    </a>
-    <div class="xtxt">
-      <p class="xk2">À découvrir aussi</p>
-      <h2>Grillades au feu et cocktails, <em>sous la verrière</em></h2>
-      <p>Notre second restaurant, Jaipur Centrale, vous reçoit au Rond-point City Center : brochettes BBQ, pizzas, shawarma, un bar complet et des soirées entre amis.</p>
-      <a class="xbtn" href="https://bowbosh22.github.io/jaipur-central/">Découvrir Jaipur Centrale</a>
     </div>
   </div>
 </section>
@@ -490,6 +495,9 @@ let status = isOpen ? `<span class="dot"></span>Ouvert · jusqu’à ${today.o[1
 $("#heroMeta").innerHTML = `★ ${SITE.rating.score} sur Google &nbsp;·&nbsp; ${status}`;
 
 /* galerie : agrandir au toucher */
+document.querySelectorAll(".gal figure").forEach(f => f.addEventListener("click", () => {
+  $("#lb img").src = f.querySelector("img").src; $("#lb").classList.remove("hidden");
+}));
 document.querySelectorAll(".split .pic").forEach(f => f.addEventListener("click", () => {
   $("#lb img").src = f.querySelector("img").src; $("#lb").classList.remove("hidden");
 }));
