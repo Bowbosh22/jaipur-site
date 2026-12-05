@@ -135,6 +135,11 @@ section{padding:70px 0}
 /* photos dans les cartes & la carte */
 .svc article .sp{display:block;width:calc(100% + 44px);max-width:none;aspect-ratio:16/9;object-fit:cover;margin:-28px -22px 22px}
 @media(min-width:900px){.svc article .sp{width:calc(100% + 68px);margin:-44px -34px 26px}}
+.qrbox{display:flex;align-items:center;gap:18px;margin-top:24px;padding:14px 18px 14px 14px;border:.8px solid rgba(255,239,220,.55);background:rgba(0,0,0,.35);transition:.2s}
+.qrbox:hover{border-color:var(--orange)}
+.qrbox img{width:104px;height:104px;background:#fff;padding:7px;flex:none;display:block}
+.qrbox b{display:block;font-weight:500;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem;color:var(--orange);margin-bottom:4px}
+.qrbox span{color:#e8d3b8;font-size:.92rem;line-height:1.45}
 .duo2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
 .duo2 img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
 .sep{height:1px;max-width:120px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--orange),transparent)}
@@ -354,6 +359,7 @@ footer .logo2{height:54px;mix-blend-mode:lighten;margin-bottom:12px}
       <a class="tile" href="menu.html#europeen"><h3>Plats européens</h3><p>Entrées, pizzas, pâtes, burgers, wraps, plats…</p></a>
       <a class="tile" href="menu.html#boissons"><h3>Les boissons</h3><p>Cocktails, bières, whiskies, vins, champagnes…</p></a>
     </div>
+    <a class="qrbox" href="menu.html" aria-label="Ouvrir le menu de Jaipur"><img src="qr-menu-jaipur.png" alt="QR code du menu de Jaipur" width="104" height="104" loading="lazy"><span><b>Le menu sur votre téléphone</b>Scannez le QR code pour ouvrir la carte.</span></a>
     <div class="duo2"><img src="plat-agneau-sauce-jaipur-brazzaville.jpg" alt="Agneau sauce sizzler avec riz au restaurant Jaipur à Brazzaville" loading="lazy"><img src="plat-epinards-jaipur-brazzaville.jpg" alt="Plat de légumes et épinards au restaurant Jaipur à Brazzaville" loading="lazy"></div>
       </div>
     <div class="picks">
@@ -392,7 +398,7 @@ footer .logo2{height:54px;mix-blend-mode:lighten;margin-bottom:12px}
     <p class="lead">Jaipur vous accompagne aussi en dehors de la salle.</p>
     <div class="svc">
       <article>
-        <img class="sp" src="evenements-table-jaipur-brazzaville.jpg" alt="Table dressée pour un événement au restaurant Jaipur" loading="lazy">
+        <img class="sp" src="salle-privee-jaipur-brazzaville.jpg" alt="Salle privée du restaurant Jaipur avec table dressée et lustres" loading="lazy">
         <h3>Événements &amp; privatisation</h3>
         <p>Anniversaires, repas d’entreprise, retrouvailles entre amis : privatisez Jaipur ou réservez une grande table, et composez votre menu avec notre équipe.</p>
         <a class="btn solid contactBtn" data-msg="Bonjour, je souhaite des informations pour un événement / une privatisation chez Jaipur." href="https://wa.me/242044821111?text=Bonjour%2C%20je%20souhaite%20des%20informations%20pour%20un%20%C3%A9v%C3%A9nement%20%2F%20une%20privatisation%20chez%20Jaipur." target="_blank" rel="noopener">Nous contacter</a>
@@ -484,7 +490,7 @@ footer .logo2{height:54px;mix-blend-mode:lighten;margin-bottom:12px}
 <script>
 /* ======== À PERSONNALISER ======== */
 const SITE = {
-  indienDispo: false,   // false = carte indienne masquée ; true = affichée
+  indienDispo: true,   // false = carte indienne masquée ; true = affichée
   mapsQuery: "Jaipur Restaurant Brazzaville",   // trouve la fiche du restaurant avec son épingle (vérifié)
   mapsLink:  "https://www.google.com/maps/search/?api=1&query=Jaipur%20Restaurant%20Brazzaville&query_place_id=ChIJPeZRsIEzahoReSTSCtbLbZU",   // lien long de la fiche Google Maps (google.com/maps/place/...) : prioritaire sur mapsQuery
   reviewUrl: "https://search.google.com/local/writereview?placeid=ChIJPeZRsIEzahoReSTSCtbLbZU",   // lien Google « Laisser un avis » (vide = bouton masqué)
